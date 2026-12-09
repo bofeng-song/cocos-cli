@@ -16,7 +16,8 @@ function run(cmd) {
 
 try {
     run('npx --yes patch-package --error-on-fail');
-    run(`npx @electron/rebuild --force --version ${electronVersion}`);
+    // The release install omits devDependencies. Pin a registry that recognizes Electron 43.
+    run(`npm exec --yes --package=@electron/rebuild@4.2.1 --package=node-abi@4.43.0 -- electron-rebuild --force --version ${electronVersion}`);
 } catch (err) {
     console.error('\n[rebuild] failed');
     process.exit(1);
